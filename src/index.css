@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-malayalam: "Noto Sans Malayalam", "Manrope", sans-serif;
+
+  /* Blue & white identity, drawn from the Delta badge */
+  --color-forest-950: #061a40;
+  --color-forest-900: #0b2e7a;
+  --color-forest-800: #123fa6;
+  --color-forest-700: #1d4ed8;
+  --color-forest-600: #2563eb;
+  --color-forest-500: #3b82f6;
+  --color-forest-300: #93c5fd;
+  --color-forest-200: #bfdbfe;
+
+  --color-cream-50: #ffffff;
+  --color-cream-100: #f3f7ff;
+  --color-cream-200: #e4edfb;
+  --color-cream-300: #cbd9f0;
+  --color-cream-400: #a9bee0;
+
+  --color-brass-300: #bae6fd;
+  --color-brass-400: #7dd3fc;
+  --color-brass-500: #38bdf8;
+  --color-brass-600: #0369a1;
+
+  --color-signal: #e11d48;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0284c7;
+
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #42526b;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 108px;
+    scrollbar-color: #2563eb #e4edfb;
+    scrollbar-width: thin;
+  }
+
+  main section[id],
+  #admissions {
+    scroll-margin-top: 108px;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #38bdf8;
+    color: #061a40;
+  }
+
+  h1, h2, h3 {
+    font-optical-sizing: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 3px;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #e4edfb;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border: 2px solid #e4edfb;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #0b2e7a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[10.5px] font-bold uppercase tracking-[0.24em] sm:text-xs;
+  }
+
+  .display {
+    @apply font-display font-light leading-[0.98] tracking-[-0.025em];
+  }
+
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 42%),
+      radial-gradient(circle at 82% 78%, rgba(29, 78, 216, 0.09), transparent 46%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .blue-mesh {
+    background-image:
+      radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.22), transparent 38%),
+      radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.28), transparent 42%),
+      radial-gradient(circle at 55% 95%, rgba(11, 46, 122, 0.5), transparent 48%),
+      linear-gradient(160deg, #0b2e7a 0%, #061a40 100%);
+  }
+
+  .rule-label {
+    @apply flex items-center gap-3 text-brass-600;
+  }
+
+  .rule-label::before {
+    content: "";
+    @apply block h-px w-7 bg-brass-500;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.35s ease;
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  .card-shadow {
+    box-shadow:
+      0 1px 2px rgba(6, 26, 64, 0.05),
+      0 18px 45px -24px rgba(11, 46, 122, 0.32);
+  }
+
+  .scroll-blue {
+    scrollbar-color: #2563eb #e4edfb;
+    scrollbar-width: thin;
+  }
+}
